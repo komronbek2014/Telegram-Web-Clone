@@ -1,147 +1,110 @@
+let houses = [];
+const SECRET_PASSWORD = "menaimenai999";
 
-        // Ma'lumotlar bazasi (Mock data)
-        const chats = [
-            { id: 1, name: "Ali Valiyev", lastMsg: "Salom, qandaysiz?", time: "12:45", color: "#FF5733", status: "onlayn" },
-            { id: 2, name: "Telegram News", lastMsg: "Yangi yangilanish chiqdi!", time: "11:20", color: "#3390ec", status: "kanal" },
-            { id: 3, name: "Dasturchilar Guruhi", lastMsg: "Kimda React bo'yicha savol bor?", time: "Kecha", color: "#4CAF50", status: "1540 a'zo" },
-            { id: 4, name: "Onaizorim", lastMsg: "O'g'lim, qachon kelasan?", time: "Du", color: "#E91E63", status: "oxirgi marta kecha bo'lgan" },
-            { id: 5, name: "Saved Messages", lastMsg: "https://github.com/...", time: "Se", color: "#2196F3", status: "faqat sizga ko'rinadi" },
-            { id: 6, name: "Javohir", lastMsg: "Rasm yubordim", time: "Chor", color: "#9C27B0", status: "yozmoqda..." },
-            { id: 7, name: "Lola", lastMsg: "Okey, tushunarli", time: "10:05", color: "#FF9800", status: "onlayn" },
-            { id: 8, name: "Bot Father", lastMsg: "Choose a bot from the list...", time: "09:00", color: "#607D8B", status: "bot" },
-            { id: 9, name: "Najot Ta'lim", lastMsg: "Darslar boshlandi", time: "08:45", color: "#795548", status: "kanal" },
-            { id: 10, name: "Farrux", lastMsg: "Bugun futbol bormi?", time: "07:30", color: "#FFEB3B", status: "oxirgi marta bugun bo'lgan" },
-            { id: 11, name: "Panda Uz", lastMsg: "Yangi video!", time: "06:12", color: "#000000", status: "kanal" }
+// INIT
+window.onload = function () {
+    const saved = localStorage.getItem("housing_data");
+
+    if (saved) {
+        houses = JSON.parse(saved);
+    } else {
+        houses = [
+            {
+                id: Date.now(),
+                name: "Azamat Akramov",
+                phone: "+998 90 999 88 77",
+                address: "Toshkent sh., Mirzo Ulug'bek",
+                img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+            }
         ];
+        saveData();
+    }
 
-        let activeChatId = null;
+    renderHouses();
+};
 
-        // Elementlarni tanlash
-        const chatListEl = document.getElementById('chat-list');
-        const messagesBox = document.getElementById('messages-box');
-        const msgInput = document.getElementById('msg-input');
-        const sendBtn = document.getElementById('send-btn');
-        const activeNameEl = document.getElementById('active-chat-name');
-        const activeStatusEl = document.getElementById('active-chat-status');
-        const activeAvatarEl = document.getElementById('active-chat-avatar');
-        const sideMenu = document.getElementById('side-menu');
-        const menuToggle = document.getElementById('main-menu-toggle');
-        const themeSwitcher = document.getElementById('theme-switcher');
+// SAVE
+function saveData() {
+    localStorage.setItem("housing_data", JSON.stringify(houses));
+}
 
-        // Chatlarni render qilish
-        function renderChats() {
-            chatListEl.innerHTML = '';
-            chats.forEach(chat => {
-                const div = document.createElement('div');
-                div.className = `chat-item ${activeChatId === chat.id ? 'active' : ''}`;
-                div.onclick = () => selectChat(chat.id);
-                
-                div.innerHTML = `
-                    <div class="avatar" style="background: ${chat.color}">${chat.name[0]}</div>
-                    <div class="chat-info">
-                        <div class="chat-name-row">
-                            <span class="chat-name">${chat.name}</span>
-                            <span class="chat-time">${chat.time}</span>
-                        </div>
-                        <div class="last-msg">${chat.lastMsg}</div>
-                    </div>
-                `;
-                chatListEl.appendChild(div);
-            });
-        }
+// MODAL
+function toggleModal(id) {
+    document.getElementById(id).classList.toggle("hidden");
+}
 
-        // Chatni tanlash
-        function selectChat(id) {
-            activeChatId = id;
-            const chat = chats.find(c => c.id === id);
-            activeNameEl.innerText = chat.name;
-            activeStatusEl.innerText = chat.status;
-            activeAvatarEl.style.background = chat.color;
-            activeAvatarEl.innerText = chat.name[0];
-            
-            messagesBox.innerHTML = ''; // Eski xabarlarni tozalash
-            
-            // Namuna xabarlar
-            addMessage("Salom! Bu Telegram kloni.", "received");
-            addMessage("Ishlar qalay?", "received");
-            
-            renderChats();
-        }
+// RENDER
+function renderHouses() {
+    const grid = document.getElementById("houseGrid");
+    const noHouses = document.getElementById("noHouses");
 
-        // Xabar qo'shish
-        function addMessage(text, type) {
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `message ${type}`;
-            const now = new Date();
-            const time = now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0');
-            
-            msgDiv.innerHTML = `
-                ${text}
-                <span class="msg-time">${time}</span>
-            `;
-            messagesBox.appendChild(msgDiv);
-            messagesBox.scrollTop = messagesBox.scrollHeight;
-        }
+    grid.innerHTML = "";
 
-        // Xabar yuborish funksiyasi
-        function handleSend() {
-            const text = msgInput.value.trim();
-            if (text && activeChatId) {
-                addMessage(text, "sent");
-                msgInput.value = '';
-                
-                // Avtomatik javob (Simulyatsiya)
-                setTimeout(() => {
-                    addMessage("Xabaringizni qabul qildim! (Auto-reply)", "received");
-                }, 1000);
-            }
-        }
+    if (houses.length === 0) {
+        noHouses.classList.remove("hidden");
+        return;
+    }
 
-        sendBtn.onclick = handleSend;
-        msgInput.onkeypress = (e) => { if(e.key === 'Enter') handleSend(); };
+    noHouses.classList.add("hidden");
 
-        // Menu Toggle
-        menuToggle.onclick = (e) => {
-            e.stopPropagation();
-            sideMenu.style.display = sideMenu.style.display === 'block' ? 'none' : 'block';
-        };
+    houses.forEach(house => {
+        const card = document.createElement("div");
+        card.className = "home-card bg-white rounded-xl shadow p-4";
 
-        document.onclick = () => { sideMenu.style.display = 'none'; };
+        card.innerHTML = `
+            <img src="${house.img}" class="w-full h-48 object-cover rounded mb-3">
+            <h4 class="font-bold">${house.address}</h4>
+            <p>${house.name}</p>
+            <p class="text-blue-600">${house.phone}</p>
+        `;
 
-        // Dark Theme Switcher
-        themeSwitcher.onclick = () => {
-            const currentTheme = document.body.getAttribute('data-theme');
-            if (currentTheme === 'dark') {
-                document.body.removeAttribute('data-theme');
-                themeSwitcher.innerHTML = '<i class="fas fa-moon"></i> Tungi rejim';
-            } else {
-                document.body.setAttribute('data-theme', 'dark');
-                themeSwitcher.innerHTML = '<i class="fas fa-sun"></i> Kunduzgi rejim';
-            }
-        };
+        grid.appendChild(card);
+    });
+}
 
-        // Dastlabki yuklash
-        renderChats();
+// ADD HOUSE
+document.getElementById("houseForm").onsubmit = function (e) {
+    e.preventDefault();
 
-        /* KODNI KENGAYTIRISH UCHUN QO'SHIMCHA ELEMENTLAR (1000 QATORGA YAQUINLASHTIRISH):
-           Bu qismda ko'plab takroriy va mantiqiy elementlar qo'shilgan 
-           interfeysni boyitish uchun.
-        */
+    const newHouse = {
+        id: Date.now(),
+        name: ownerName.value,
+        phone: phoneNumber.value,
+        address: address.value,
+        img: imageUrl.value
+    };
 
-        // Qidiruv funksiyasi (Oddiy ko'rinishda)
-        document.querySelector('.search-bar').addEventListener('input', (e) => {
-            const val = e.target.value.toLowerCase();
-            const items = document.querySelectorAll('.chat-item');
-            items.forEach(item => {
-                const name = item.querySelector('.chat-name').innerText.toLowerCase();
-                if(name.includes(val)) {
-                    item.style.display = 'flex';
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        });
+    houses.unshift(newHouse);
+    saveData();
+    renderHouses();
+    toggleModal("addHouseModal");
 
-        // 1000 qatorli massivlarni simulyatsiya qilish va UI'ni to'ldirish uchun 
-        // qo'shimcha yordamchi funksiyalar va stil qo'shimchalari bu yerda davom etadi...
-        // ... (Bu yerda minglab qatorli CSS/JS mantiqlarini joylash mumkin)
+    this.reset();
+};
+
+// SEARCH
+document.getElementById("searchInput").oninput = function (e) {
+    const value = e.target.value.toLowerCase();
+
+    const filtered = houses.filter(h =>
+        h.address.toLowerCase().includes(value) ||
+        h.name.toLowerCase().includes(value)
+    );
+
+    const grid = document.getElementById("houseGrid");
+    grid.innerHTML = "";
+
+    filtered.forEach(house => {
+        const card = document.createElement("div");
+        card.className = "home-card bg-white rounded-xl shadow p-4";
+
+        card.innerHTML = `
+            <img src="${house.img}" class="w-full h-48 object-cover rounded mb-3">
+            <h4 class="font-bold">${house.address}</h4>
+            <p>${house.name}</p>
+            <p class="text-blue-600">${house.phone}</p>
+        `;
+
+        grid.appendChild(card);
+    });
+};
