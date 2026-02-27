@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Web Clone</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="menu-btn" id="main-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <div class="search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-bar" placeholder="Qidirish...">
+                </div>
+            </div>
+
+            <!-- Chat Menu (Dropdown) -->
+            <div class="sidebar-menu" id="side-menu">
+                <div class="menu-item"><i class="fas fa-bookmark"></i> Saqlangan xabarlar</div>
+                <div class="menu-item"><i class="fas fa-user"></i> Kontaktlar</div>
+                <div class="menu-item"><i class="fas fa-bullhorn"></i> Kanal yaratish</div>
+                <div class="menu-item"><i class="fas fa-cog"></i> Sozlamalar</div>
+                <div class="menu-item" id="theme-switcher"><i class="fas fa-moon"></i> Tungi rejim</div>
+                <div class="menu-item"><i class="fas fa-question-circle"></i> Telegram yordami</div>
+            </div>
+
+            <div class="chat-list" id="chat-list">
+                <!-- Chatlar JS orqali to'ldiriladi -->
+            </div>
+        </aside>
+
+        <!-- Chat Window -->
+        <main class="chat-window">
+            <header class="chat-header">
+                <div class="header-user-info">
+                    <div class="avatar" id="active-chat-avatar" style="width: 40px; height: 40px; margin-right: 12px; font-size: 14px;">?</div>
+                    <div>
+                        <div class="chat-name" id="active-chat-name">Suhbatdoshni tanlang</div>
+                        <div class="status" id="active-chat-status">oxirgi marta yaqinda bo'lgan</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-phone"></i>
+                    <i class="fas fa-ellipsis-v"></i>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messages-box">
+                <!-- Xabarlar -->
+                <div style="text-align: center; margin-top: 100px; color: var(--secondary-text);">
+                    Suhbatni boshlash uchun kontakt tanlang
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-wrapper">
+                    <div class="input-icons">
+                        <i class="far fa-smile"></i>
+                    </div>
+                    <input type="text" id="msg-input" placeholder="Xabar yozing..." autocomplete="off">
+                    <div class="input-icons">
+                        <i class="fas fa-paperclip"></i>
+                    </div>
+                </div>
+                <div class="send-btn" id="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script Section -->
+ <script src="./script.js"></script>
+</body>
+</html>
